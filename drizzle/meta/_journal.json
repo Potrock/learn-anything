@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1766693099731,
+      "tag": "0000_worthless_ozymandias",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1766781374005,
+      "tag": "0001_marvelous_hammerhead",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1766868000000,
+      "tag": "0002_add_fulltext_search",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@source "../node_modules/streamdown/dist/*.js";
+
+:root {
+  /* Background colors */
+  --background: #FAFAF8;
+  --surface: #FFFFFF;
+
+  /* Border */
+  --border: #E8E6E1;
+  --border-hover: #D0CEC8;
+
+  /* Text colors */
+  --text-primary: #1A1A18;
+  --text-secondary: #6B6B68;
+  --text-tertiary: #9C9C97;
+
+  /* Accent */
+  --accent: #2C2C2A;
+  --accent-hover: #1A1A18;
+
+  /* Semantic */
+  --success: #4A7C59;
+  --error: #9B4D4D;
+
+  /* Progress */
+  --progress: #3D3D3A;
+  --progress-track: #E8E6E1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-progress: var(--progress);
+  --color-progress-track: var(--progress-track);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Prose styling for lesson content */
+.prose {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 18px;
+  line-height: 1.667;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.prose h1 {
+  font-size: 32px;
+  line-height: 1.25;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.prose h2 {
+  font-size: 24px;
+  line-height: 1.333;
+  margin-top: 48px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.prose h3 {
+  font-size: 20px;
+  line-height: 1.4;
+  margin-top: 32px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.prose p {
+  margin-bottom: 24px;
+}
+
+.prose ul, .prose ol {
+  margin-bottom: 24px;
+  padding-left: 24px;
+  list-style-position: outside;
+}
+
+.prose ul {
+  list-style-type: disc;
+}
+
+.prose ol {
+  list-style-type: decimal;
+}
+
+.prose li {
+  margin-bottom: 8px;
+  display: list-item;
+}
+
+.prose code {
+  background: var(--border);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.prose pre {
+  background: var(--border);
+  color: var(--text-primary);
+  padding: 16px;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* Ensure code block lines display as blocks (streamdown uses span.block for each line) */
+.prose code > span.block,
+.prose pre span.block {
+  display: block !important;
+}
+
+/* Hide line numbers */
+.prose code > span.block::before,
+.prose pre span.block::before {
+  display: none !important;
+}
+
+/* Hide streamdown code block header (language label, copy button) */
+[data-streamdown="code-block-header"] {
+  display: none !important;
+}
+
+/* Remove extra space from empty trailing spans in code blocks */
+[data-streamdown="code-block-body"] code > .block:empty,
+[data-streamdown="code-block-body"] code > .block:last-child:has(> :only-child:empty) {
+  display: none;
+}
+
+/* Fallback: collapse any span.block without text content */
+[data-streamdown="code-block-body"] code > .block:not(:has(span)) {
+  height: 0;
+  overflow: hidden;
+}
+
+/* Clean up code block styling */
+[data-streamdown="code-block"] {
+  border: 1px solid var(--border) !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+  background: var(--border) !important;
+}
+
+[data-streamdown="code-block-body"] {
+  border-top: none !important;
+  background: var(--border) !important;
+  color: var(--text-primary) !important;
+  padding: 16px !important;
+}
+
+[data-streamdown="code-block-body"] code {
+  display: block !important;
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--border);
+  padding-left: 16px;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-bottom: 24px;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.prose a:hover {
+  color: var(--accent-hover);
+}
